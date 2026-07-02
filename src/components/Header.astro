@@ -1,0 +1,101 @@
+---
+import { useTranslations } from '../i18n/ui.js';
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const base = lang === 'en' ? '' : '/zh';
+const alt = lang === 'en' ? '/zh/' : '/';
+const nav = [
+  ['#products', t('nav.products')],
+  ['#craft', t('nav.craft')],
+  ['#quality', t('nav.quality')],
+  ['#trade', t('nav.trade')],
+];
+---
+<header class="hdr">
+  <div class="wrap hdr__inner">
+    <a class="brand" href={base + '/'} aria-label="源中源 · Yuan Zhong Yuan">
+      <span class="brand__mark">源中源</span>
+      <span class="brand__latin">YUAN&nbsp;ZHONG&nbsp;YUAN</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+
+    <div class="hdr__right">
+      <a class="lang" href={alt} aria-label="Switch language">
+        <span class={lang === 'en' ? 'lang__on' : ''}>EN</span>
+        <span class="lang__sep">/</span>
+        <span class={lang === 'zh' ? 'lang__on' : ''}>中文</span>
+      </a>
+      <button class="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mnav" aria-label="Mobile">
+    {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+    <a class="mnav__lang" href={alt}>{lang === 'en' ? '切换到中文' : 'Switch to English'}</a>
+  </nav>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hdr__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 2rem; }
+  .brand { display: flex; align-items: baseline; gap: 0.7rem; }
+  .brand__mark { font-family: var(--font-zh); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--accent); }
+  .brand__latin { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.24em; color: var(--ink-3); }
+  @media (max-width: 560px) { .brand__latin { display: none; } }
+
+  .nav { display: flex; gap: 2rem; }
+  .nav a {
+    font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-2); position: relative; padding-block: 4px;
+  }
+  .nav a::after {
+    content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .nav a:hover { color: var(--ink); }
+  .nav a:hover::after { width: 100%; }
+
+  .hdr__right { display: flex; align-items: center; gap: 1.2rem; }
+  .lang { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; display: inline-flex; gap: 0.4em; color: var(--ink-3); }
+  .lang__on { color: var(--accent); }
+  .lang__sep { color: var(--line-2); }
+
+  .burger { display: none; background: none; border: 0; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+  .burger span { width: 22px; height: 1.5px; background: var(--ink); display: block; transition: transform 0.25s ease, opacity 0.2s; }
+  .burger[aria-expanded='true'] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .burger[aria-expanded='true'] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+  .mnav { display: none; flex-direction: column; padding: 0 var(--gutter) 1.25rem; gap: 0.2rem; border-bottom: 1px solid var(--line); }
+  .mnav a { font-family: var(--font-mono); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.8rem 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .mnav__lang { color: var(--accent) !important; }
+  .mnav.open { display: flex; }
+
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .burger { display: flex; }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector('.burger');
+  const mnav = document.querySelector('.mnav');
+  burger?.addEventListener('click', () => {
+    const open = mnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  mnav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      mnav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>
