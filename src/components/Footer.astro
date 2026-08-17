@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="ftr" id="contact">
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
-      <span class="ftr__mark">源中源</span>
+      <img src="/images/beefrips-logo.png" alt="BeeFrips" width="582" height="278" class="ftr__logo" />
       <p class="ftr__tag">{t('footer.tagline')}</p>
     </div>
     <div class="ftr__meta">
@@ -16,19 +16,18 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="wrap ftr__base">
-    <span class="mono-label">© {year} 源中源 · Yuan Zhong Yuan. {t('footer.rights')}</span>
+    <span class="mono-label">© {year} BeeFrips · 源中源. {t('footer.rights')}</span>
     <span class="mono-label">Singapore</span>
   </div>
 </footer>
-
 <style>
   .ftr { background: var(--ink); color: var(--on-ink); padding-top: clamp(3rem, 6vw, 5rem); }
   .ftr__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-bottom: 3rem; }
   @media (max-width: 680px) { .ftr__grid { grid-template-columns: 1fr; } }
-  .ftr__mark { font-family: var(--font-zh); font-weight: 700; font-size: 1.5rem; color: var(--accent-2); letter-spacing: 0.04em; }
-  .ftr__tag { color: #CFC7B8; margin: 0.9rem 0 0; max-width: 32ch; }
-  .ftr__meta { display: flex; flex-direction: column; gap: 0.8rem; justify-content: flex-end; }
-  .ftr__entity, .ftr__made { color: #8B8377; margin: 0; line-height: 1.7; }
-  .ftr__base { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid #2E2820; flex-wrap: wrap; }
-  .ftr__base .mono-label { color: #6E665A; }
+  .ftr__logo { height: 40px; width: auto; }
+  .ftr__tag { color: #B9C6BE; margin: 1rem 0 0; max-width: 32ch; }
+  .ftr__meta { display: flex; flex-direction: column; gap: .8rem; justify-content: flex-end; }
+  .ftr__entity, .ftr__made { color: #7C8983; margin: 0; line-height: 1.7; }
+  .ftr__base { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid #26332C; flex-wrap: wrap; }
+  .ftr__base .mono-label { color: #5F6C66; }
 </style>

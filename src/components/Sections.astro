@@ -3,17 +3,10 @@ import { useTranslations } from '../i18n/ui.js';
 import { products } from '../i18n/products.js';
 const { lang = 'en' } = Astro.props;
 const t = useTranslations(lang);
-
-const craft = [
-  ['craft.s1.t', 'craft.s1.d'],
-  ['craft.s2.t', 'craft.s2.d'],
-  ['craft.s3.t', 'craft.s3.d'],
-  ['craft.s4.t', 'craft.s4.d'],
-];
-const certs = ['quality.c1', 'quality.c2', 'quality.c3'];
+const craft = [['craft.s1.t','craft.s1.d'],['craft.s2.t','craft.s2.d'],['craft.s3.t','craft.s3.d'],['craft.s4.t','craft.s4.d']];
+const certs = ['quality.c1','quality.c2','quality.c3'];
 ---
 
-<!-- INTRO -->
 <section class="section intro">
   <div class="wrap intro__grid">
     <div class="reveal">
@@ -24,26 +17,17 @@ const certs = ['quality.c1', 'quality.c2', 'quality.c3'];
   </div>
 </section>
 
-<!-- PRODUCTS -->
 <section class="section products" id="products">
   <div class="wrap">
     <div class="products__head reveal">
-      <div>
-        <p class="eyebrow">{t('products.eyebrow')}</p>
-        <h2 class="h2">{t('products.title')}</h2>
-      </div>
+      <div><p class="eyebrow">{t('products.eyebrow')}</p><h2 class="h2">{t('products.title')}</h2></div>
       <p class="lede">{t('products.lede')}</p>
     </div>
-
     <ul class="products__grid">
       {products.map((p, i) => (
         <li class={`card reveal ${p.tag === 'signature' ? 'card--wide' : ''}`} style={`transition-delay:${i * 60}ms`}>
           <div class="card__media">
-            {p.img ? (
-              <img src={p.img} alt={t(`p.${p.key}.name`)} loading="lazy" />
-            ) : (
-              <div class="card__ph"><span class="mono-label">image to follow</span></div>
-            )}
+            {p.img ? <img src={p.img} alt={t(`p.${p.key}.name`)} loading="lazy" /> : <div class="card__ph"><span class="mono-label">image to follow</span></div>}
             {p.tag && <span class="card__tag">{p.tag}</span>}
           </div>
           <div class="card__body">
@@ -57,30 +41,24 @@ const certs = ['quality.c1', 'quality.c2', 'quality.c3'];
         </li>
       ))}
     </ul>
-    <p class="products__foot mono-label reveal">— {t('products.viewall')} —</p>
+    <p class="products__foot reveal">{t('products.viewall')}</p>
   </div>
 </section>
 
-<!-- CRAFT -->
 <section class="section craft" id="craft">
   <div class="wrap">
-    <div class="craft__head reveal">
-      <p class="eyebrow">{t('craft.eyebrow')}</p>
-      <h2 class="h2">{t('craft.title')}</h2>
-    </div>
+    <div class="craft__head reveal"><p class="eyebrow">{t('craft.eyebrow')}</p><h2 class="h2">{t('craft.title')}</h2></div>
     <ol class="craft__steps">
       {craft.map(([tt, dd], i) => (
         <li class="craft__step reveal" style={`transition-delay:${i * 80}ms`}>
           <span class="craft__num">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="h3">{t(tt)}</h3>
-          <p>{t(dd)}</p>
+          <h3 class="h3">{t(tt)}</h3><p>{t(dd)}</p>
         </li>
       ))}
     </ol>
   </div>
 </section>
 
-<!-- QUALITY -->
 <section class="section quality" id="quality">
   <div class="wrap quality__grid">
     <div class="reveal">
@@ -90,17 +68,11 @@ const certs = ['quality.c1', 'quality.c2', 'quality.c3'];
       <p class="quality__note mono-label">{t('quality.note')}</p>
     </div>
     <ul class="quality__certs reveal">
-      {certs.map((c, i) => (
-        <li>
-          <span class="quality__idx mono-label">{String(i + 1).padStart(2, '0')}</span>
-          <span>{t(c)}</span>
-        </li>
-      ))}
+      {certs.map((c) => (<li><span class="quality__check">✓</span><span>{t(c)}</span></li>))}
     </ul>
   </div>
 </section>
 
-<!-- TRADE -->
 <section class="section trade" id="trade">
   <div class="wrap trade__grid">
     <div class="trade__intro reveal">
@@ -113,34 +85,16 @@ const certs = ['quality.c1', 'quality.c2', 'quality.c3'];
         <p class="trade__buy-body">{t('buy.body')}</p>
       </div>
     </div>
-
     <form class="trade__form reveal" onsubmit="return false">
-      <div class="field">
-        <label for="company">{t('trade.form.company')}</label>
-        <input id="company" name="company" type="text" placeholder={t('trade.form.placeholder.company')} />
-      </div>
+      <div class="field"><label for="company">{t('trade.form.company')}</label><input id="company" type="text" placeholder={t('trade.form.ph.company')} /></div>
       <div class="field-row">
-        <div class="field">
-          <label for="name">{t('trade.form.name')}</label>
-          <input id="name" name="name" type="text" placeholder={t('trade.form.placeholder.name')} />
-        </div>
-        <div class="field">
-          <label for="email">{t('trade.form.email')}</label>
-          <input id="email" name="email" type="email" placeholder={t('trade.form.placeholder.email')} />
-        </div>
+        <div class="field"><label for="name">{t('trade.form.name')}</label><input id="name" type="text" placeholder={t('trade.form.ph.name')} /></div>
+        <div class="field"><label for="email">{t('trade.form.email')}</label><input id="email" type="email" placeholder={t('trade.form.ph.email')} /></div>
       </div>
-      <div class="field">
-        <label for="type">{t('trade.form.type')}</label>
-        <select id="type" name="type">
-          <option>{t('trade.form.type.wholesale')}</option>
-          <option>{t('trade.form.type.distribution')}</option>
-          <option>{t('trade.form.type.retail')}</option>
-        </select>
+      <div class="field"><label for="type">{t('trade.form.type')}</label>
+        <select id="type"><option>{t('trade.form.type.wholesale')}</option><option>{t('trade.form.type.distribution')}</option><option>{t('trade.form.type.retail')}</option></select>
       </div>
-      <div class="field">
-        <label for="message">{t('trade.form.message')}</label>
-        <textarea id="message" name="message" rows="4" placeholder={t('trade.form.placeholder.message')}></textarea>
-      </div>
+      <div class="field"><label for="message">{t('trade.form.message')}</label><textarea id="message" rows="4" placeholder={t('trade.form.ph.message')}></textarea></div>
       <button class="btn btn--solid" type="submit">{t('trade.form.submit')} <span class="arrow">→</span></button>
     </form>
   </div>
@@ -148,81 +102,71 @@ const certs = ['quality.c1', 'quality.c2', 'quality.c3'];
 
 <style>
   .intro__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: end; }
-  .intro__title { margin-top: 1.2rem; max-width: 15ch; }
+  .intro__title { margin-top: 1.1rem; max-width: 16ch; }
   @media (max-width: 780px) { .intro__grid { grid-template-columns: 1fr; align-items: start; } }
 
   .products { background: var(--paper-2); }
   .products__head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-  .products__head .h2 { margin-top: 1rem; }
+  .products__head .h2 { margin-top: .8rem; }
   @media (max-width: 780px) { .products__head { grid-template-columns: 1fr; } }
-
   .products__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   @media (max-width: 900px) { .products__grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .products__grid { grid-template-columns: 1fr; } }
-
-  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.25s ease; }
-  .card:hover { border-color: var(--line-2); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: opacity .7s ease, transform .7s ease, box-shadow .25s ease; }
+  .card:hover { box-shadow: 0 16px 40px -18px rgba(0,122,54,.3); }
   .card--wide { grid-column: span 2; flex-direction: row; }
   .card--wide .card__media { flex: 1; aspect-ratio: auto; }
   .card--wide .card__body { flex: 1; }
   @media (max-width: 900px) { .card--wide { grid-column: span 2; flex-direction: column; } }
   @media (max-width: 560px) { .card--wide { grid-column: span 1; } }
-
-  .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); }
-  .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .card__media { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--paper-2); }
+  .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .card:hover .card__media img { transform: scale(1.04); }
-  .card__ph { width: 100%; height: 100%; display: grid; place-items: center; border-bottom: 1px dashed var(--line-2); }
-  .card__tag { position: absolute; top: 12px; left: 12px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; background: var(--accent); color: var(--on-ink); padding: 4px 9px; border-radius: 2px; }
-
-  .card__body { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; }
-  .card__desc { color: var(--ink-2); font-size: 0.95rem; margin: 0; }
-  .card__spec { display: flex; gap: 2rem; margin: 0.4rem 0 0; }
-  .card__spec dt { margin-bottom: 0.25rem; }
-  .card__spec dd { margin: 0; font-size: 0.9rem; color: var(--ink); }
-
-  .products__foot { display: block; text-align: center; margin-top: 2.5rem; letter-spacing: 0.2em; }
+  .card__ph { width: 100%; height: 100%; display: grid; place-items: center; border-bottom: 2px dashed var(--line-2); }
+  .card__tag { position: absolute; top: 12px; left: 12px; font-family: var(--font-display); font-weight: 700; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; background: var(--green); color: #fff; padding: 4px 12px; border-radius: 999px; }
+  .card__body { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .7rem; }
+  .card__desc { color: var(--ink-2); font-size: .95rem; margin: 0; }
+  .card__spec { display: flex; gap: 2rem; margin: .4rem 0 0; }
+  .card__spec dt { margin-bottom: .25rem; }
+  .card__spec dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: .9rem; color: var(--ink); }
+  .products__foot { display: block; text-align: center; margin-top: 2.5rem; font-family: var(--font-display); font-weight: 700; color: var(--green); }
 
   .craft__head { max-width: 30ch; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-  .craft__head .h2 { margin-top: 1rem; }
-  .craft__steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: step; }
+  .craft__head .h2 { margin-top: .8rem; }
+  .craft__steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
   @media (max-width: 820px) { .craft__steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; } }
   @media (max-width: 460px) { .craft__steps { grid-template-columns: 1fr; } }
-  .craft__step { border-top: 1.5px solid var(--ink); padding-top: 1.1rem; transition: opacity 0.7s ease, transform 0.7s ease; }
-  .craft__num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.1em; }
-  .craft__step h3 { margin: 0.7rem 0 0.5rem; }
-  .craft__step p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+  .craft__step { border-top: 3px solid var(--green); padding-top: 1.1rem; transition: opacity .7s ease, transform .7s ease; }
+  .craft__num { font-family: var(--font-mono); font-size: .8rem; color: var(--green); }
+  .craft__step h3 { margin: .6rem 0 .5rem; }
+  .craft__step p { margin: 0; color: var(--ink-2); font-size: .95rem; }
 
   .quality { background: var(--ink); color: var(--on-ink); }
-  .quality__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .quality__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   @media (max-width: 820px) { .quality__grid { grid-template-columns: 1fr; } }
-  .quality .eyebrow { color: var(--accent-2); }
-  .quality .eyebrow::before { background: var(--accent-2); }
-  .quality__title { margin-top: 1.1rem; color: var(--on-ink); }
-  .quality__body { margin-top: 1.4rem; color: #CFC7B8; }
-  .quality__note { display: block; margin-top: 1.6rem; color: #8B8377; }
+  .quality .eyebrow { color: #4ADE80; }
+  .quality .eyebrow::before { background: #4ADE80; }
+  .quality__title { margin-top: 1rem; color: var(--on-ink); }
+  .quality__body { margin-top: 1.3rem; color: #B9C6BE; }
+  .quality__note { display: block; margin-top: 1.5rem; color: #7C8983; }
   .quality__certs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
-  .quality__certs li { display: flex; align-items: baseline; gap: 1.1rem; padding: 1.15rem 0; border-top: 1px solid #2E2820; font-size: 1.05rem; }
-  .quality__certs li:last-child { border-bottom: 1px solid #2E2820; }
-  .quality__idx { color: var(--accent-2); }
+  .quality__certs li { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid #26332C; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+  .quality__certs li:last-child { border-bottom: 1px solid #26332C; }
+  .quality__check { width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: .85rem; flex: none; }
 
   .trade__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
   @media (max-width: 860px) { .trade__grid { grid-template-columns: 1fr; } }
-  .trade__body { margin-top: 1.4rem; }
+  .trade__body { margin-top: 1.3rem; }
   .trade__buy { margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
-  .trade__buy-title { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; margin: 0.6rem 0 0.4rem; }
-  .trade__buy-body { color: var(--ink-2); font-size: 0.95rem; margin: 0; max-width: 42ch; }
-
+  .trade__buy-title { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: .5rem 0 .4rem; }
+  .trade__buy-body { color: var(--ink-2); font-size: .95rem; margin: 0; max-width: 42ch; }
   .trade__form { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.2rem); display: flex; flex-direction: column; gap: 1.1rem; }
-  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field { display: flex; flex-direction: column; gap: .4rem; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
   @media (max-width: 460px) { .field-row { grid-template-columns: 1fr; } }
-  .field label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-  .field input, .field select, .field textarea {
-    font-family: var(--font-body); font-size: 0.98rem; color: var(--ink);
-    background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius);
-    padding: 0.7rem 0.85rem; width: 100%; transition: border-color 0.2s ease;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+  .field label { font-family: var(--font-display); font-weight: 700; font-size: .78rem; color: var(--ink-2); }
+  .field input, .field select, .field textarea { font-family: var(--font-body); font-size: .98rem; color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: var(--radius-sm); padding: .7rem .85rem; width: 100%; transition: border-color .2s ease; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green); }
   .field textarea { resize: vertical; }
-  .trade__form .btn { align-self: flex-start; margin-top: 0.4rem; }
+  .trade__form .btn { align-self: flex-start; margin-top: .3rem; }
 </style>
